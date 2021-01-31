@@ -1,3 +1,7 @@
+# Option
+Inspired by Rust's ```Option``` monad which is very similar to ```Maybe``` in F# and Haskell. 
+The ```Option``` monad represents a discriminated union type of either ```Some``` or ```None```. For all implementations, 
+they should act as close to possible as they do in Rust.
 #### Instantiation
 ```
 var something = Option<string>.Some("Hello");
