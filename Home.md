@@ -1,5 +1,5 @@
 # Perustaja.Polyglot
-Classes and Types that extend C#, designed to work similarly to constructs in other languages.
+Classes and Types that extend C#, designed to work similarly to constructs in other languages. The goal of all code within this repository is to stay in line with how the original implementation is. That is, if some construct is from Rust, it should act and behave as close to it does in Rust. This means less reading of documentation and more immediate familiarity.
 
 Current implementations:<br />
 ```Option<T>``` - Based upon Rust.<br />
