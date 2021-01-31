@@ -144,5 +144,5 @@ o.Match(
 // Prints "Empty!" to some file
 ```
 
-#### Equity and Hashing
+## Equity and Hashing
 ```Options``` are safe to use in hashed collections. It is also safe to use the ```==``` operator on them.
