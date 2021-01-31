@@ -88,6 +88,39 @@ public void SomeOtherScope()
     var r = o.AndThen(SquareIfEven).AndThen(SquareIfEven).Unwrap() // Throws an exception
 }
 ```
+## Filtering and mapping to Results
+
+#### Filter : ```Option<T>(Func<T, bool> predicate) -> Option<T>```
+Returns ```None``` if current option has no value or the option has a value but the predicate returns false when evaluated with the underlying ```Some``` value. Returns ```Some``` if the current is ```Some``` and the predicate evaluates to true.
+```
+var none = Option<int>.Some(3).Filter(n => n % 2 == 0); // o is None
+var some = Option<int>.Some(2).Filter(n => n % 2 == 0); // o is Some with underlying value 2
+```
+
+#### Or : ```Option<T>(Option<T> other) -> Option<T>```
+Returns the current ```Option``` if ```Some```, else returns the argument. Note that this does not guarantee the other is ```Some```.
+```
+var original = Option<int>.None.Or(Option<int>.Some(10)); 
+// original : Some(10)
+```
+
+#### OkOr : ```Option<T>(E error) -> Result<T, E>```
+Transforms the ```Option``` into either a ```Result```. If current is ```Some```, returns ```Ok``` with the same underlying value, else returns ```Err``` with underlying value set to the argument.
+```
+var okay = Option<int>.Some(10).OkOr<string>("Error!");
+// okay : Ok(10)
+var notOkay= Option<int>.None.OkOr<string>("Error!");
+// okay : Err("Error!")
+```
+
+#### OkOrElse : ```Option<T>(Func<E> f) -> Result<T, E>```
+Performs the same functionality as ```OkOr``` but lazily evaluates the error function to use it as the error value.
+```
+var okay = Option<int>.Some(10).OkOrElse<string>(() => 10.ToString());
+// okay : Ok(10)
+var notOkay = Option<int>.None.OkOrElse<string>(() => 10.ToString());
+// notOkay : Err("10")
+```
 
 ## Matching - Side-effects or I/O from an Option
 
@@ -110,3 +143,6 @@ o.Match(
 );
 // Prints "Empty!" to some file
 ```
+
+#### Equity and Hashing
+```Options``` are safe to use in hashed collections. It is also safe to use the ```==``` operator on them.
