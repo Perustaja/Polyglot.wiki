@@ -23,10 +23,10 @@ Console.WriteLine(o.IsErr()); // Prints false
 Returns the underlying value if current is ```Ok```, else throws an exception.
 ```
 var okay = Result<int, string>.Ok(10);
-int value = okay .Unwrap(); // Returns 10
+int value = okay.Unwrap(); // Returns 10
 
 var notOkay = Result<int, string>.Err("Oops!");
-value = notOkay.Unwrap(); // Throws an Exception
+value = notOkay.Unwrap(); // Throws an exception!
 ```
 
 
@@ -34,7 +34,7 @@ value = notOkay.Unwrap(); // Throws an Exception
 Returns the underlying value if current is ```Err```, else throws an exception.
 ```
 var okay = Result<int, string>.Ok(10);
-string value = okay .UnwrapErr(); // Throws an Exception
+string value = okay.UnwrapErr(); // Throws an exception!
 
 var notOkay = Result<int, string>.Err("Oops!");
 value = notOkay.UnwrapErr(); // Returns "Oops!"
