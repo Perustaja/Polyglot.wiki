@@ -48,7 +48,7 @@ value = notOkay.UnwrapErr(); // Returns "Oops!"
 with the underlying value, returning a new ```Ok``` of a different type. If it is ```Err```, the result is still ```Err```.
 ```
 var res = Result<int, string>.Ok(10).Map(n => n.ToString()); // Returns Ok("10")
-var none = Result<int, string>.Err("Oops!").Map(o => o.ToString()); // Returns Err("Oops!")
+var none = Result<int, string>.Err("Oops!").Map(n => n.ToString()); // Returns Err("Oops!")
 ```
 
 
@@ -56,7 +56,7 @@ var none = Result<int, string>.Err("Oops!").Map(o => o.ToString()); // Returns E
 Provides a fallback value to return in case the current is ```Err```, else returns the result of the function when invoked on the underlying ```Ok```.
 ```
 var res = Result<int, string>.Ok(10).MapOr("Default", n => n.ToString()); // Returns Ok("10")
-var none = Result<int, string>.Err("Oops!").MapOr("Default", o => o.ToString()); // Returns Err("Default")
+var none = Result<int, string>.Err("Oops!").MapOr("Default", n => n.ToString()); // Returns Ok("Default")
 ```
 
 
@@ -64,7 +64,7 @@ var none = Result<int, string>.Err("Oops!").MapOr("Default", o => o.ToString());
 Provides a fallback function to lazily evaluate in a closure if the current is ```Err```, else returns the result of the function when invoked on the underlying ```Ok```.
 ```
 var res = Result<int, string>.Ok(10).MapOrElse(() => "Default", n => n.ToString()); // Returns Ok("10")
-var none = Result<int, string>.Err("Oops!").MapOrElse(() => "Default", o => o.ToString()); // Returns Err("Default")
+var none = Result<int, string>.Err("Oops!").MapOrElse(() => "Default", n => n.ToString()); // Returns Ok("Default")
 ```
 
 
