@@ -93,8 +93,8 @@ public void SomeOtherScope()
 #### Filter : ```Option<T>(Func<T, bool> predicate) -> Option<T>```
 Returns ```None``` if current option has no value or the option has a value but the predicate returns false when evaluated with the underlying ```Some``` value. Returns ```Some``` if the current is ```Some``` and the predicate evaluates to true.
 ```
-var none = Option<int>.Some(3).Filter(n => n % 2 == 0); // o is None
-var some = Option<int>.Some(2).Filter(n => n % 2 == 0); // o is Some with underlying value 2
+var none = Option<int>.Some(3).Filter(n => n % 2 == 0); // is None
+var some = Option<int>.Some(2).Filter(n => n % 2 == 0); // is Some with underlying value 2
 ```
 
 #### Or : ```Option<T>(Option<T> other) -> Option<T>```
@@ -105,7 +105,7 @@ var original = Option<int>.None.Or(Option<int>.Some(10));
 ```
 
 #### OkOr : ```Option<T>(E error) -> Result<T, E>```
-Transforms the ```Option``` into either a ```Result```. If current is ```Some```, returns ```Ok``` with the same underlying value, else returns ```Err``` with underlying value set to the argument.
+Transforms the ```Option``` into a ```Result```. If current is ```Some```, returns ```Ok``` with the same underlying value, else returns ```Err``` with underlying value set to the argument.
 ```
 var okay = Option<int>.Some(10).OkOr<string>("Error!");
 // okay : Ok(10)
