@@ -130,7 +130,7 @@ o.Match(
     e => someFile.WriteLine(e)
 );
 // Prints 100 to some file
-
+```
 
 ## Equity and Hashing
 ```Results``` are safe to use in hashed collections. It is also safe to use the ```==``` operator on them.
