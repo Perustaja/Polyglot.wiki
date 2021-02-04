@@ -73,7 +73,7 @@ var none = Result<int, string>.Err("Oops!").MapOrElse(() => "Default", n => n.To
 with the underlying value, returning a new ```Err``` of a different type. If it is ```Ok```, the result is still ```Ok```.
 ```
 var res = Result<string, int>.Ok("Hi!").MapErr(n => n.ToString()); // Returns Ok("Hi!")
-var none = Result<string, int>.Err(10).MapErr(o => o.ToString()); // Returns Err("10")
+var none = Result<string, int>.Err(10).MapErr(n => n.ToString()); // Returns Err("10")
 ```
 
 ## Combinators
